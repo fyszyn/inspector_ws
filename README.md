@@ -13,7 +13,25 @@ A multi-package ROS 2 Humble and Gazebo Fortress digital twin for an autonomous 
 - **RViz
 
 ---
+## Workspace Structure
 
+~/inspector_ws/
+├── .env.example            # Template for SOURCE and ADMIN_PASSCODE
+├── main.py                 # FastAPI SSE bridge (port 8000)
+├── core/
+│   └── sources/
+│       ├── base.py
+│       └── ros2_source.py  # ROS 2 Humble subscriber / command publisher
+├── scripts/                # Utility & scoring scripts
+└── src/                    # 8 ROS 2 packages
+    ├── inspector_bringup/
+    ├── inspector_control/
+    ├── inspector_description/
+    ├── inspector_gazebo/
+    ├── inspector_interfaces/
+    └── ...
+
+    
 ## Environment Setup
 
 1. **Create `.env` from the template:**
