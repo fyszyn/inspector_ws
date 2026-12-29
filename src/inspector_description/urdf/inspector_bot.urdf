@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<robot name="inspector_bot">
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.55 0.48 0.42"/>
+      </geometry>
+      <material name="chassis_blue">
+        <color rgba="0.24 0.42 0.58 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.55 0.48 0.42"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="rgb_camera_frame"/>
+  <joint name="rgb_camera_joint" type="fixed">
+    <origin xyz="0.28 0.10 0.08" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="rgb_camera_frame"/>
+  </joint>
+  <link name="thermal_camera_frame"/>
+  <joint name="thermal_camera_joint" type="fixed">
+    <origin xyz="0.28 0 0.08" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="thermal_camera_frame"/>
+  </joint>
+  <link name="depth_camera_frame"/>
+  <joint name="depth_camera_joint" type="fixed">
+    <origin xyz="0.28 -0.10 0.08" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="depth_camera_frame"/>
+  </joint>
+  <link name="imu_link"/>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+  </joint>
+  <link name="range_link"/>
+  <joint name="range_joint" type="fixed">
+    <origin xyz="0.28 0 0" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="range_link"/>
+  </joint>
+</robot>

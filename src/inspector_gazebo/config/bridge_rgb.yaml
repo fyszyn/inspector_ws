@@ -1,0 +1,11 @@
+# Frame id comes from the SDF sensor (rgb_optical_frame).
+- ros_topic_name: "/inspector/rgb/image_raw"
+  gz_topic_name: "/inspector/rgb/image_raw"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "ignition.msgs.Image"
+  direction: "GZ_TO_ROS"
+- ros_topic_name: "/inspector/rgb/camera_info"
+  gz_topic_name: "/inspector/rgb/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "ignition.msgs.CameraInfo"
+  direction: "GZ_TO_ROS"

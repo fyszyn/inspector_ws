@@ -1,0 +1,83 @@
+seed: 42
+frame: world
+defects:
+- id: DMG-01
+  type: hotspot
+  panel_id: wing_right
+  xyz:
+  - 0.023
+  - 1.943
+  - 0.099
+  normal:
+  - 1.0
+  - 0.0
+  - 0.0
+  size_m: 0.5
+  temperature_k: 395.0
+  sunlit: true
+- id: DMG-02
+  type: crack
+  panel_id: wing_left
+  xyz:
+  - 0.023
+  - -1.962
+  - 0.238
+  normal:
+  - 1.0
+  - 0.0
+  - 0.0
+  size_m: 0.5
+  temperature_k: 330.0
+  sunlit: true
+- id: DMG-03
+  type: dent
+  panel_id: bus_front
+  xyz:
+  - 0.815
+  - 0.082
+  - -0.018
+  normal:
+  - 1.0
+  - 0.0
+  - 0.0
+  size_m: 0.32
+  temperature_k: 295.0
+  sunlit: true
+- id: DMG-04
+  type: hotspot
+  panel_id: bus_back
+  xyz:
+  - -0.803
+  - 0.281
+  - -0.105
+  normal:
+  - -1.0
+  - 0.0
+  - 0.0
+  size_m: 0.5
+  temperature_k: 370.0
+  sunlit: false
+- id: DMG-05
+  type: crack
+  panel_id: wing_right
+  xyz:
+  - -0.028
+  - 2.448
+  - -0.015
+  normal:
+  - -1.0
+  - 0.0
+  - 0.0
+  size_m: 0.5
+  temperature_k: 268.0
+  sunlit: false
+radiation_source:
+  xyz:
+  - 0.3
+  - -2.9
+  - 0.85
+comms_relay:
+  xyz:
+  - -6.0
+  - 3.0
+  - 2.0

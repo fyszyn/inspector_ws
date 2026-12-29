@@ -1,0 +1,16 @@
+defects:
+  - id: defect_crack_port
+    target: PANEL_PORT_A
+    kind: crack
+    severity: medium
+    description: Hairline crack near the inboard panel edge.
+  - id: defect_hotspot_stbd
+    target: PANEL_STBD_B
+    kind: hotspot
+    severity: high
+    temperature_c: 88.4
+  - id: defect_dent_rad
+    target: RAD_1
+    kind: dent
+    severity: low
+    depth_mm: 7.0

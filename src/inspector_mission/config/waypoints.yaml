@@ -1,0 +1,48 @@
+frame_id: world
+arrival_radius_m: 0.15
+arrival_yaw_deg: 5.0
+waypoints:
+  - index: 0
+    name: W0_DOCK
+    target: DOCK
+    pose: [3.2, 0.0, 0.0, 3.14159]
+  - index: 1
+    name: W1_BUS_FRONT
+    target: BUS_FRONT
+    pose: [2.1, 0.08, 0.0, 3.14159]
+  - index: 2
+    name: W2_WING_RIGHT_LIT
+    target: WING_RIGHT
+    pose: [1.8, 1.95, 0.05, 3.14159]
+  - index: 3
+    name: W3_WING_RIGHT_TIP_LIT
+    target: WING_RIGHT_TIP
+    pose: [1.8, 4.1, 0.0, 3.14159]
+  - index: 4
+    name: W4_WING_RIGHT_TIP_SHADOW
+    target: WING_RIGHT_TIP
+    pose: [-1.8, 4.1, 0.0, 0.0]
+  - index: 5
+    name: W5_WING_RIGHT_SHADOW
+    target: WING_RIGHT_BACK
+    pose: [-1.8, 2.45, 0.0, 0.0]
+  - index: 6
+    name: W6_BUS_BACK_SHADOW
+    target: BUS_BACK
+    pose: [-2.1, 0.28, -0.05, 0.0]
+  - index: 7
+    name: W7_WING_LEFT_TIP_SHADOW
+    target: WING_LEFT_TIP
+    pose: [-1.8, -4.1, 0.0, 0.0]
+  - index: 8
+    name: W8_WING_LEFT_TIP_LIT
+    target: WING_LEFT_TIP
+    pose: [1.8, -4.1, 0.0, 3.14159]
+  - index: 9
+    name: W9_RAD_SOURCE
+    target: RAD_SOURCE
+    pose: [1.6, -2.9, 0.5, 3.14159]
+  - index: 10
+    name: W10_WING_LEFT_LIT
+    target: WING_LEFT
+    pose: [1.8, -1.96, 0.15, 3.14159]

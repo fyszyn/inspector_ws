@@ -1,0 +1,149 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="inspector">
+    <link name="base_link">
+      <!-- 11.995 kg + 5 x 0.001 kg sensor links = 12.0 kg -->
+      <inertial>
+        <mass>11.995</mass>
+        <inertia><ixx>0.36</ixx><iyy>0.36</iyy><izz>0.41</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <collision name="chassis_col"><geometry><box><size>0.45 0.45 0.40</size></box></geometry></collision>
+      <visual name="chassis">
+        <geometry><box><size>0.45 0.45 0.40</size></box></geometry>
+        <material><ambient>0.8 0.8 0.82 1</ambient><diffuse>0.8 0.8 0.82 1</diffuse></material>
+        <plugin filename="ignition-gazebo-thermal-system" name="ignition::gazebo::systems::Thermal">
+          <temperature>290</temperature>
+        </plugin>
+      </visual>
+    </link>
+
+    <link name="rgb_link">
+      <pose>0.23 0 0.05 0 0 0</pose>
+      <inertial><mass>0.001</mass><inertia><ixx>1e-7</ixx><iyy>1e-7</iyy><izz>1e-7</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <visual name="housing"><pose>-0.006 0 0 0 0 0</pose><geometry><box><size>0.008 0.035 0.035</size></box></geometry></visual>
+      <sensor name="rgb" type="camera">
+        <topic>/inspector/rgb/image_raw</topic>
+        <ignition_frame_id>rgb_optical_frame</ignition_frame_id>
+        <always_on>true</always_on>
+        <update_rate>15</update_rate>
+        <camera>
+          <horizontal_fov>1.047</horizontal_fov>
+          <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+          <clip><near>0.1</near><far>100</far></clip>
+        </camera>
+      </sensor>
+    </link>
+    <joint name="rgb_joint" type="fixed"><parent>base_link</parent><child>rgb_link</child></joint>
+
+    <link name="thermal_link">
+      <pose>0.23 0.05 0.05 0 0 0</pose>
+      <inertial><mass>0.001</mass><inertia><ixx>1e-7</ixx><iyy>1e-7</iyy><izz>1e-7</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <visual name="housing"><pose>-0.006 0 0 0 0 0</pose><geometry><box><size>0.008 0.035 0.035</size></box></geometry></visual>
+      <sensor name="thermal" type="thermal">
+        <topic>/inspector/thermal/image_raw</topic>
+        <ignition_frame_id>thermal_optical_frame</ignition_frame_id>
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <camera>
+          <horizontal_fov>1.047</horizontal_fov>
+          <image><width>320</width><height>240</height><format>L16</format></image>
+          <clip><near>0.1</near><far>100</far></clip>
+        </camera>
+        <plugin filename="ignition-gazebo-thermal-sensor-system" name="ignition::gazebo::systems::ThermalSensor">
+          <min_temp>240.0</min_temp>
+          <max_temp>450.0</max_temp>
+          <resolution>0.01</resolution>
+        </plugin>
+      </sensor>
+    </link>
+    <joint name="thermal_joint" type="fixed"><parent>base_link</parent><child>thermal_link</child></joint>
+
+    <link name="depth_link">
+      <pose>0.23 -0.05 0.05 0 0 0</pose>
+      <inertial><mass>0.001</mass><inertia><ixx>1e-7</ixx><iyy>1e-7</iyy><izz>1e-7</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <visual name="housing"><pose>-0.006 0 0 0 0 0</pose><geometry><box><size>0.008 0.035 0.035</size></box></geometry></visual>
+      <sensor name="depth" type="depth_camera">
+        <topic>/inspector/depth/image_raw</topic>
+        <ignition_frame_id>depth_optical_frame</ignition_frame_id>
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <camera>
+          <horizontal_fov>1.047</horizontal_fov>
+          <image><width>320</width><height>240</height><format>R_FLOAT32</format></image>
+          <clip><near>0.2</near><far>12.0</far></clip>
+        </camera>
+      </sensor>
+    </link>
+    <joint name="depth_joint" type="fixed"><parent>base_link</parent><child>depth_link</child></joint>
+
+    <link name="imu_link">
+      <inertial><mass>0.001</mass><inertia><ixx>1e-7</ixx><iyy>1e-7</iyy><izz>1e-7</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <sensor name="imu" type="imu">
+        <topic>/inspector/imu</topic>
+        <ignition_frame_id>imu_link</ignition_frame_id>
+        <always_on>true</always_on>
+        <update_rate>50</update_rate>
+        <imu>
+          <angular_velocity><x><noise type="gaussian"><mean>0</mean><stddev>0.002</stddev></noise></x><y><noise type="gaussian"><mean>0</mean><stddev>0.002</stddev></noise></y><z><noise type="gaussian"><mean>0</mean><stddev>0.002</stddev></noise></z></angular_velocity>
+          <linear_acceleration><x><noise type="gaussian"><mean>0</mean><stddev>0.02</stddev></noise></x><y><noise type="gaussian"><mean>0</mean><stddev>0.02</stddev></noise></y><z><noise type="gaussian"><mean>0</mean><stddev>0.02</stddev></noise></z></linear_acceleration>
+        </imu>
+      </sensor>
+    </link>
+    <joint name="imu_joint" type="fixed"><parent>base_link</parent><child>imu_link</child></joint>
+
+    <link name="range_link">
+      <pose>0.23 0 -0.05 0 0 0</pose>
+      <inertial><mass>0.001</mass><inertia><ixx>1e-7</ixx><iyy>1e-7</iyy><izz>1e-7</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <sensor name="range" type="gpu_lidar">
+        <topic>/inspector/range_scan</topic>
+        <ignition_frame_id>range_link</ignition_frame_id>
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <lidar>
+          <scan>
+            <horizontal><samples>1</samples><resolution>1</resolution><min_angle>0</min_angle><max_angle>0</max_angle></horizontal>
+            <vertical><samples>1</samples><resolution>1</resolution><min_angle>0</min_angle><max_angle>0</max_angle></vertical>
+          </scan>
+          <range><min>0.15</min><max>10.0</max><resolution>0.01</resolution></range>
+        </lidar>
+      </sensor>
+    </link>
+    <joint name="range_joint" type="fixed"><parent>base_link</parent><child>range_link</child></joint>
+
+    <plugin filename="ignition-gazebo-linearbatteryplugin-system" name="ignition::gazebo::systems::LinearBatteryPlugin">
+      <battery_name>linear_battery</battery_name>
+      <voltage>24.0</voltage>
+      <open_circuit_voltage_constant_coef>24.0</open_circuit_voltage_constant_coef>
+      <open_circuit_voltage_linear_coef>-3.5</open_circuit_voltage_linear_coef>
+      <initial_charge>4.0</initial_charge>
+      <capacity>4.0</capacity>
+      <resistance>0.07</resistance>
+      <smooth_current_tau>2.0</smooth_current_tau>
+      <power_load>18.0</power_load>
+      <start_draining>true</start_draining>
+      <fix_issue_225>true</fix_issue_225>
+    </plugin>
+
+    <plugin filename="ignition-gazebo-odometry-publisher-system" name="ignition::gazebo::systems::OdometryPublisher">
+      <dimensions>3</dimensions>
+      <odom_frame>odom</odom_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <odom_publish_frequency>30</odom_publish_frequency>
+      <odom_topic>/model/inspector/odometry</odom_topic>
+      <!-- default is /model/inspector/pose, which collides with PosePublisher -->
+      <tf_topic>/model/inspector/tf</tf_topic>
+    </plugin>
+
+    <!-- Ground truth on /model/inspector/pose. Deliberately NOT bridged to /tf. -->
+    <plugin filename="ignition-gazebo-pose-publisher-system" name="ignition::gazebo::systems::PosePublisher">
+      <publish_link_pose>false</publish_link_pose>
+      <publish_sensor_pose>false</publish_sensor_pose>
+      <publish_visual_pose>false</publish_visual_pose>
+      <publish_collision_pose>false</publish_collision_pose>
+      <publish_nested_model_pose>false</publish_nested_model_pose>
+      <publish_model_pose>true</publish_model_pose>
+      <use_pose_vector_msg>true</use_pose_vector_msg>
+      <update_frequency>30</update_frequency>
+    </plugin>
+  </model>
+</sdf>

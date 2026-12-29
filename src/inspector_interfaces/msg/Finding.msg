@@ -1,0 +1,9 @@
+std_msgs/Header header
+string id
+string panel_id
+string kind
+uint8 severity
+float32 confidence
+float32[4] box_xyxy
+geometry_msgs/Point position_world
+string note

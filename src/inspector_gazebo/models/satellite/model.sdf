@@ -1,0 +1,125 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="satellite">
+    <static>true</static>
+    <link name="body">
+      <collision name="bus_col"><pose>0 0 0 0 0 0</pose><geometry><box><size>1.6 1.6 1.6</size></box></geometry></collision>
+      <visual name="bus">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>1.6 1.6 1.6</size></box></geometry>
+        <material><ambient>0.588 0.588 0.608 1</ambient><diffuse>0.588 0.588 0.608 1</diffuse><specular>0.3 0.3 0.3 1</specular></material>
+        <plugin filename="ignition-gazebo-thermal-system" name="ignition::gazebo::systems::Thermal">
+          <temperature>295.0</temperature>
+        </plugin>
+      </visual>
+      <collision name="truss_left_col"><pose>0 -0.9 0 0 0 0</pose><geometry><box><size>0.08 0.2 0.08</size></box></geometry></collision>
+      <visual name="truss_left">
+        <pose>0 -0.9 0 0 0 0</pose>
+        <geometry><box><size>0.08 0.2 0.08</size></box></geometry>
+        <material><ambient>0.353 0.353 0.353 1</ambient><diffuse>0.353 0.353 0.353 1</diffuse><specular>0.3 0.3 0.3 1</specular></material>
+        <plugin filename="ignition-gazebo-thermal-system" name="ignition::gazebo::systems::Thermal">
+          <temperature>255.0</temperature>
+        </plugin>
+      </visual>
+      <collision name="wing_left_col"><pose>0 -2.2 0 0 0 0</pose><geometry><box><size>0.04 2.4 1.2</size></box></geometry></collision>
+      <visual name="wing_left">
+        <pose>0 -2.2 0 0 0 0</pose>
+        <geometry><box><size>0.04 2.4 1.2</size></box></geometry>
+        <material><ambient>0.118 0.176 0.353 1</ambient><diffuse>0.118 0.176 0.353 1</diffuse><specular>0.3 0.3 0.3 1</specular></material>
+        <plugin filename="ignition-gazebo-thermal-system" name="ignition::gazebo::systems::Thermal">
+          <temperature>330.0</temperature>
+        </plugin>
+      </visual>
+      <collision name="wing_left_back_col"><pose>-0.0225 -2.2 0 0 0 0</pose><geometry><box><size>0.005 2.4 1.2</size></box></geometry></collision>
+      <visual name="wing_left_back">
+        <pose>-0.0225 -2.2 0 0 0 0</pose>
+        <geometry><box><size>0.005 2.4 1.2</size></box></geometry>
+        <material><ambient>0.118 0.176 0.353 1</ambient><diffuse>0.118 0.176 0.353 1</diffuse><specular>0.3 0.3 0.3 1</specular></material>
+        <plugin filename="ignition-gazebo-thermal-system" name="ignition::gazebo::systems::Thermal">
+          <temperature>268.0</temperature>
+        </plugin>
+      </visual>
+      <collision name="truss_right_col"><pose>0 0.9 0 0 0 0</pose><geometry><box><size>0.08 0.2 0.08</size></box></geometry></collision>
+      <visual name="truss_right">
+        <pose>0 0.9 0 0 0 0</pose>
+        <geometry><box><size>0.08 0.2 0.08</size></box></geometry>
+        <material><ambient>0.353 0.353 0.353 1</ambient><diffuse>0.353 0.353 0.353 1</diffuse><specular>0.3 0.3 0.3 1</specular></material>
+        <plugin filename="ignition-gazebo-thermal-system" name="ignition::gazebo::systems::Thermal">
+          <temperature>255.0</temperature>
+        </plugin>
+      </visual>
+      <collision name="wing_right_col"><pose>0 2.2 0 0 0 0</pose><geometry><box><size>0.04 2.4 1.2</size></box></geometry></collision>
+      <visual name="wing_right">
+        <pose>0 2.2 0 0 0 0</pose>
+        <geometry><box><size>0.04 2.4 1.2</size></box></geometry>
+        <material><ambient>0.118 0.176 0.353 1</ambient><diffuse>0.118 0.176 0.353 1</diffuse><specular>0.3 0.3 0.3 1</specular></material>
+        <plugin filename="ignition-gazebo-thermal-system" name="ignition::gazebo::systems::Thermal">
+          <temperature>330.0</temperature>
+        </plugin>
+      </visual>
+      <collision name="wing_right_back_col"><pose>-0.0225 2.2 0 0 0 0</pose><geometry><box><size>0.005 2.4 1.2</size></box></geometry></collision>
+      <visual name="wing_right_back">
+        <pose>-0.0225 2.2 0 0 0 0</pose>
+        <geometry><box><size>0.005 2.4 1.2</size></box></geometry>
+        <material><ambient>0.118 0.176 0.353 1</ambient><diffuse>0.118 0.176 0.353 1</diffuse><specular>0.3 0.3 0.3 1</specular></material>
+        <plugin filename="ignition-gazebo-thermal-system" name="ignition::gazebo::systems::Thermal">
+          <temperature>268.0</temperature>
+        </plugin>
+      </visual>
+      <visual name="dish">
+        <pose>0 0 0.83 0 0 0</pose>
+        <geometry><cylinder><radius>0.45</radius><length>0.06</length></cylinder></geometry>
+        <material><ambient>0.784 0.784 0.804 1</ambient><diffuse>0.784 0.784 0.804 1</diffuse><specular>0.3 0.3 0.3 1</specular></material>
+        <plugin filename="ignition-gazebo-thermal-system" name="ignition::gazebo::systems::Thermal">
+          <temperature>295.0</temperature>
+        </plugin>
+      </visual>
+      <visual name="dent_panel">
+        <pose>0.8250000000000001 0.082 -0.018 0 0 0</pose>
+        <geometry><mesh><uri>meshes/dent_panel.stl</uri></mesh></geometry>
+        <material><ambient>0.686 0.686 0.706 1</ambient><diffuse>0.686 0.686 0.706 1</diffuse><specular>0.3 0.3 0.3 1</specular></material>
+        <plugin filename="ignition-gazebo-thermal-system" name="ignition::gazebo::systems::Thermal">
+          <temperature>295.0</temperature>
+        </plugin>
+      </visual>
+      <collision name="dent_panel_col"><pose>0.8250000000000001 0.082 -0.018 0 0 0</pose>
+        <geometry><box><size>0.05 0.8 0.8</size></box></geometry></collision>
+      <visual name="DMG-01">
+        <pose>0.023 1.943 0.099 0 0 0</pose>
+        <geometry><mesh><uri>meshes/DMG-01.obj</uri></mesh></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>materials/textures/DMG-01_albedo.png</albedo_map><metalness>0.1</metalness><roughness>0.6</roughness></metal></pbr></material>
+        <plugin filename="ignition-gazebo-thermal-system" name="ignition::gazebo::systems::Thermal">
+          <heat_signature>materials/textures/DMG-01_heat.png</heat_signature>
+          <min_temp>255.0</min_temp>
+          <max_temp>410.0</max_temp>
+        </plugin>
+      </visual>
+      <visual name="DMG-02">
+        <pose>0.023 -1.962 0.238 0 0 0</pose>
+        <geometry><mesh><uri>meshes/DMG-02.obj</uri></mesh></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>materials/textures/DMG-02_albedo.png</albedo_map><metalness>0.1</metalness><roughness>0.6</roughness></metal></pbr></material>
+        <plugin filename="ignition-gazebo-thermal-system" name="ignition::gazebo::systems::Thermal">
+          <temperature>330.0</temperature>
+        </plugin>
+      </visual>
+      <visual name="DMG-04">
+        <pose>-0.803 0.281 -0.105 0 0 3.14159265</pose>
+        <geometry><mesh><uri>meshes/DMG-04.obj</uri></mesh></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>materials/textures/DMG-04_albedo.png</albedo_map><metalness>0.1</metalness><roughness>0.6</roughness></metal></pbr></material>
+        <plugin filename="ignition-gazebo-thermal-system" name="ignition::gazebo::systems::Thermal">
+          <heat_signature>materials/textures/DMG-04_heat.png</heat_signature>
+          <min_temp>255.0</min_temp>
+          <max_temp>410.0</max_temp>
+        </plugin>
+      </visual>
+      <visual name="DMG-05">
+        <pose>-0.028 2.448 -0.015 0 0 3.14159265</pose>
+        <geometry><mesh><uri>meshes/DMG-05.obj</uri></mesh></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>materials/textures/DMG-05_albedo.png</albedo_map><metalness>0.1</metalness><roughness>0.6</roughness></metal></pbr></material>
+        <plugin filename="ignition-gazebo-thermal-system" name="ignition::gazebo::systems::Thermal">
+          <temperature>268.0</temperature>
+        </plugin>
+      </visual>
+    </link>
+  </model>
+</sdf>

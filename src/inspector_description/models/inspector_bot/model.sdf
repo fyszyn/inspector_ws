@@ -1,0 +1,166 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="inspector_bot">
+    <pose>0 0 0 0 0 0</pose>
+    <link name="base_link">
+      <inertial>
+        <mass>12.0</mass>
+        <inertia>
+          <ixx>0.42</ixx>
+          <iyy>0.42</iyy>
+          <izz>0.42</izz>
+        </inertia>
+      </inertial>
+      <collision name="chassis_collision">
+        <geometry>
+          <box>
+            <size>0.55 0.48 0.42</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="chassis_visual">
+        <geometry>
+          <box>
+            <size>0.55 0.48 0.42</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.28 0.38 1</ambient>
+          <diffuse>0.24 0.42 0.58 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="rgb_camera" type="camera">
+        <pose>0.28 0.10 0.08 0 0 0</pose>
+        <topic>/rgb/image_raw</topic>
+        <gz_frame_id>rgb_camera_frame</gz_frame_id>
+        <update_rate>30</update_rate>
+        <always_on>true</always_on>
+        <visualize>true</visualize>
+        <camera>
+          <horizontal_fov>1.047</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.05</near>
+            <far>30</far>
+          </clip>
+        </camera>
+      </sensor>
+      <sensor name="thermal_camera" type="camera">
+        <pose>0.28 0 0.08 0 0 0</pose>
+        <topic>/thermal/image_raw</topic>
+        <gz_frame_id>thermal_camera_frame</gz_frame_id>
+        <update_rate>15</update_rate>
+        <always_on>true</always_on>
+        <camera>
+          <horizontal_fov>1.047</horizontal_fov>
+          <image>
+            <width>320</width>
+            <height>240</height>
+            <format>L_INT16</format>
+          </image>
+          <clip>
+            <near>0.05</near>
+            <far>20</far>
+          </clip>
+        </camera>
+      </sensor>
+      <sensor name="depth_camera" type="depth_camera">
+        <pose>0.28 -0.10 0.08 0 0 0</pose>
+        <topic>/depth/image_raw</topic>
+        <gz_frame_id>depth_camera_frame</gz_frame_id>
+        <update_rate>15</update_rate>
+        <always_on>true</always_on>
+        <camera>
+          <horizontal_fov>1.047</horizontal_fov>
+          <image>
+            <width>320</width>
+            <height>240</height>
+            <format>R_FLOAT32</format>
+          </image>
+          <clip>
+            <near>0.05</near>
+            <far>20</far>
+          </clip>
+        </camera>
+      </sensor>
+      <sensor name="depth_point_cloud" type="gpu_lidar">
+        <pose>0.28 -0.10 0.08 0 0 0</pose>
+        <topic>/depth</topic>
+        <gz_frame_id>depth_camera_frame</gz_frame_id>
+        <update_rate>15</update_rate>
+        <always_on>true</always_on>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>320</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.5236</min_angle>
+              <max_angle>0.5236</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>240</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.3927</min_angle>
+              <max_angle>0.3927</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.05</min>
+            <max>20</max>
+            <resolution>0.01</resolution>
+          </range>
+        </lidar>
+      </sensor>
+      <sensor name="imu_sensor" type="imu">
+        <pose>0 0 0 0 0 0</pose>
+        <topic>/inspector/imu</topic>
+        <gz_frame_id>imu_link</gz_frame_id>
+        <update_rate>50</update_rate>
+        <always_on>true</always_on>
+      </sensor>
+      <sensor name="range_sensor" type="gpu_lidar">
+        <pose>0.28 0 0 0 0 0</pose>
+        <topic>/inspector/range</topic>
+        <gz_frame_id>range_link</gz_frame_id>
+        <update_rate>10</update_rate>
+        <always_on>true</always_on>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>1</samples>
+              <resolution>1</resolution>
+              <min_angle>0</min_angle>
+              <max_angle>0</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>1</samples>
+              <resolution>1</resolution>
+              <min_angle>0</min_angle>
+              <max_angle>0</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.05</min>
+            <max>10</max>
+            <resolution>0.01</resolution>
+          </range>
+        </lidar>
+      </sensor>
+    </link>
+    <plugin filename="ignition-gazebo-velocity-control-system"
+            name="ignition::gazebo::systems::VelocityControl">
+      <topic>/model/inspector_bot/thruster_cmd</topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-odometry-publisher-system"
+            name="ignition::gazebo::systems::OdometryPublisher">
+      <odom_topic>/inspector/odom</odom_topic>
+      <odom_frame>odom</odom_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <odom_publish_frequency>30</odom_publish_frequency>
+    </plugin>
+  </model>
+</sdf>
